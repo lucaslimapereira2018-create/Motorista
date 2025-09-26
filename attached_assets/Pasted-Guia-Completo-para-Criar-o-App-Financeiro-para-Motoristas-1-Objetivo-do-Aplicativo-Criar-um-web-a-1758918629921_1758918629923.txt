@@ -1,0 +1,142 @@
+Guia Completo para Criar o App Financeiro para Motoristas
+
+1. Objetivo do Aplicativo
+
+Criar um web app financeiro para motoristas de aplicativo, que organize todas as finanças do motorista, tire o peso de cálculos manuais e entregue informações claras e mastigadas sobre metas diárias, dívidas, despesas, combustível e metas pessoais.
+O app deve ser bonito, simples, responsivo e funcional, pronto para testes na versão gratuita do Replit AI.
+
+⸻
+
+2. Funcionalidades
+
+2.1 Cadastro de Contas e Dívidas
+	•	Dívidas fixas mensais:
+	•	Nome da conta
+	•	Valor
+	•	Data de vencimento
+	•	Prioridade máxima
+	•	Dívidas do Serasa:
+	•	Nome da dívida
+	•	Valor
+	•	Data de vencimento
+	•	Prioridade menor que dívidas fixas
+	•	Cada conta ou dívida deve poder ser marcada como paga, e ao marcar, recalcula automaticamente as metas futuras.
+
+⸻
+
+2.2 Cadastro de Metas e Objetivos Pessoais
+	•	Ex.: trocar de carro, comprar telefone, viajar
+	•	Valor e prazo
+	•	Dinheiro livre para lazer (passeios, família)
+	•	Cada meta deve aparecer com barra de progresso mostrando quanto já foi acumulado
+
+⸻
+
+2.3 Configuração do Veículo e Trabalho
+	•	Preço do litro de combustível
+	•	Média km/l do carro
+	•	Ganho por km: mínimo, máximo e média
+	•	Ganho por hora: mínimo, máximo e média
+	•	Ajuste automático por dia da semana, considerando:
+	•	Trânsito
+	•	Feriados
+	•	Movimento do dia
+
+⸻
+
+2.4 Cálculo de Metas Diárias
+	•	Calcula meta bruta diária (ex.: R$500)
+	•	Calcula quantos km rodar para atingir a meta
+	•	Calcula quantas horas trabalhar para atingir a meta
+	•	Ajusta automaticamente se o dia for melhor ou pior que a média
+
+⸻
+
+2.5 Registro Diário de Ganhos e Gastos
+	•	Registrar ganhos reais do dia
+	•	Registrar gastos do dia (combustível, outros)
+	•	Recalcula:
+	•	Meta líquida diária
+	•	Metas futuras
+	•	Ajusta barras de progresso
+	•	Permite adicionar valor excedente ou faltante:
+	•	Ex.: se meta era R$500 e fez R$600 → próximos dias podem ter meta menor
+	•	Se meta era R$500 e fez R$400 → próximos dias ajustam para recuperar valor
+
+⸻
+
+2.6 Barras de Progresso
+	•	Dívidas fixas → mostra valor acumulado e valor faltante
+	•	Dívidas Serasa → mostra valor acumulado e valor faltante
+	•	Metas pessoais e lazer → mostra progresso acumulado
+
+⸻
+
+2.7 Ajuste Automático de Metas
+	•	Se ganho diário > meta → próximos dias ajustam para meta menor
+	•	Se ganho diário < meta → próximos dias ajustam para recuperar valor
+	•	Ao pagar uma dívida, recalcula automaticamente o valor restante e metas futuras
+
+⸻
+
+2.8 Histórico e Relatórios
+	•	Histórico de pagamentos e dívidas quitadas
+	•	Histórico de ganhos e gastos
+	•	Histórico de progresso das metas pessoais
+	•	Exportação em CSV ou PDF
+
+⸻
+
+2.9 Alertas e Notificações
+	•	Lembretes de contas próximas do vencimento
+	•	Alertas de metas não atingidas
+	•	Alertas de prioridades não cumpridas
+
+⸻
+
+2.10 Simulações
+	•	Cenário hipotético: “Se eu trabalhar X horas e rodar Y km, quanto consigo juntar até a próxima conta?”
+
+⸻
+
+3. Interface
+	•	Limpa, clara e responsiva
+	•	Campos fáceis de preencher
+	•	Botões claros e visíveis
+	•	Visual moderno, bonito, sem sobrecarregar
+	•	Barras de progresso coloridas e separadas
+	•	Valores acumulados e faltantes ao lado da barra
+	•	Interface compatível com celular e web
+
+⸻
+
+4. Regras e Lógicas Internas
+	•	Prioridade máxima: dívidas fixas → depois Serasa → depois metas pessoais → lazer
+	•	Recalcula metas automaticamente quando:
+	•	Um valor é registrado como ganho real do dia
+	•	Um gasto é registrado
+	•	Uma conta é paga
+	•	Exibe meta bruta antes de sair de casa, depois calcula lucro líquido baseado em gasto real de combustível e ganhos reais
+	•	Ajuste automático de metas considerando:
+	•	Média de ganho por km
+	•	Média de ganho por hora
+	•	Dia da semana, feriados e trânsito
+
+⸻
+
+5. Exemplos Práticos
+	1.	Dívidas fixas: R$2.000
+	2.	Dívidas Serasa: R$1.000
+	3.	Meta pessoal: juntar R$500 para lazer
+	4.	Combustível: gasto médio R$100/dia
+	5.	Meta bruta diária calculada: R$500
+	•	KM rodado: 230 km
+	•	Horas de trabalho: 12h
+	•	Ganho médio por hora: R$35
+
+	•	Cenário 1: bateu a meta → próximos dias ajustam para menos
+	•	Cenário 2: não bateu a meta → próximos dias ajustam para recuperar valor
+	•	Barras de progresso mostram:
+	•	Dívidas fixas: 50%
+	•	Dívidas Serasa: 20%
+	•	Meta pessoal: 0%
